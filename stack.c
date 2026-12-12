@@ -10,7 +10,7 @@ Stack *create(size_t data_size) {
   Stack *s1 = (Stack *)malloc(sizeof(Stack));
   if (s1 == NULL) {
     perror("Malloc failed in memory allocation\n");
-    printf("Line %d", __LINE__);
+    fprintf(stdout, "Line %d", __LINE__);
     exit(EXIT_FAILURE);
   }
   s1->next = NULL;
@@ -18,6 +18,7 @@ Stack *create(size_t data_size) {
   return s1;
 }
 
+// get the lenght of the stack
 int len_of_stack(Stack *s) {
   Stack *counter = s;
   int i = 0;
@@ -31,9 +32,9 @@ void make_stack_empty(Stack **s) {
   if (s == NULL || *s == NULL) {
     return;
   }
-  size_t j = len_of_stack(*s);
-  Stack *current = *s;
-  for (int i = 0; i < j && current != NULL; i++) {
+  Stack *current = NULL;
+  current = *s;
+  for (; current != NULL;) {
     Stack *next_node = current->next;
     if (current->data != NULL) {
       free(current->data);
@@ -48,13 +49,13 @@ bool push(Stack **s, void *data, size_t data_size) {
   Stack *new_stack_node = (Stack *)malloc(sizeof(Stack));
   if (new_stack_node == NULL) {
     perror("Malloc failed in memory allocation\n");
-    printf("Line %d\n", __LINE__);
+    fprintf(stdout, "Line %d\n", __LINE__);
     exit(EXIT_FAILURE);
   }
   new_stack_node->data = (void *)malloc(data_size);
   if (new_stack_node->data == NULL) {
     perror("Malloc failed in memory allocation\n");
-    printf("Line %d\n", __LINE__);
+    fprintf(stdout, "Line %d\n", __LINE__);
     free(new_stack_node);
     exit(EXIT_FAILURE);
   }
@@ -64,4 +65,19 @@ bool push(Stack **s, void *data, size_t data_size) {
   return true;
 }
 
-// ToDo: pop
+bool pop(Stack **s, void *data_output, size_t out_buff_size) {
+  if (s == NULL || *s == NULL) {
+    return false;
+  }
+  Stack *top = *s;
+  if (data_output != NULL) {
+    if (out_buff_size < sizeof(top->data)) {
+      return false;
+    }
+    memcpy(data_output, top->data, sizeof(top->data));
+  }
+  *s = top->next;
+  free(top->data);
+  free(top);
+  return true;
+}

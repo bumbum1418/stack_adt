@@ -12,7 +12,7 @@ typedef struct Stack {
 bool push(Stack **s, void *data, size_t data_size);
 
 // deletes an existing element from the top of the stack
-bool *pop(Stack *s);
+bool pop(Stack **s, void *data_output, size_t out_buff_size);
 
 // returns top element of the stack without removing it
 Stack top(Stack *s);
